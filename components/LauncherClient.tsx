@@ -481,7 +481,6 @@ export default function LauncherClient({
                     colorTextSecondary: "rgba(255,255,255,0.8)",
                     colorBackground: "#0f0f1a",
                     colorDanger: "#f87171",
-                    colorDangerForeground: "#ffffff",
                   },
                 }}
               />

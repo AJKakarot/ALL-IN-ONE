@@ -24,7 +24,6 @@ const clerkAppearance = {
     colorInputBackground: "rgba(255,255,255,0.06)",
     colorInputText: "#ffffff",
     colorDanger: "#f87171",
-    colorDangerForeground: "#ffffff",
     borderRadius: "16px",
     fontFamily: "'DM Sans', sans-serif",
   },
