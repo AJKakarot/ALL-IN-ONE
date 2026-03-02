@@ -5,7 +5,6 @@ export default function SignUpPage() {
   return (
     <main
       style={{
-        minHeight: "100vh",
         minHeight: "100dvh",
         background: "#080810",
         display: "flex",
