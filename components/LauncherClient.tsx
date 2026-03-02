@@ -225,10 +225,10 @@ export default function LauncherClient({
     }, 280);
   };
 
-  const displayName =
-    user.firstName ||
-    clerkUser?.firstName ||
-    user.email.split("@")[0];
+  // Use only server-passed user until mounted to avoid hydration mismatch (useUser can differ on client)
+  const displayName = mounted
+    ? (user.firstName || clerkUser?.firstName || user.email.split("@")[0])
+    : (user.firstName || user.email.split("@")[0]);
 
   return (
     <div
@@ -240,7 +240,7 @@ export default function LauncherClient({
         overflowX: "hidden",
       }}
     >
-      <style>{`
+      <style suppressHydrationWarning>{`
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Syne:wght@700;800&display=swap');
 
         .app-card {
@@ -486,7 +486,7 @@ export default function LauncherClient({
               />
               <div style={{ minWidth: 0 }}>
                 <div style={{ fontSize: "clamp(11px, 2vw, 12px)", fontWeight: 600, lineHeight: 1.2 }}>
-                  {user.firstName} {user.lastName}
+                  {[user.firstName, user.lastName].filter(Boolean).join(" ") || user.email.split("@")[0]}
                 </div>
                 <div className="user-email" style={{ fontSize: 10, color: "rgba(255,255,255,0.35)" }}>
                   {user.email}
