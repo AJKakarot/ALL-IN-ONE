@@ -4,13 +4,20 @@ import { prisma } from "@/lib/prisma";
 import LauncherClient from "@/components/LauncherClient";
 
 export default async function DashboardPage() {
-  const clerkUser = await currentUser();
+  let clerkUser;
+  try {
+    clerkUser = await currentUser();
+  } catch (e) {
+    console.error("[Dashboard] Clerk currentUser error:", e);
+    throw e;
+  }
   if (!clerkUser) return null;
 
   const clerkId = clerkUser.id;
 
-  // Sync user to DB on dashboard visit
-  const dbUser = await prisma.user.upsert({
+  try {
+    // Sync user to DB on dashboard visit
+    const dbUser = await prisma.user.upsert({
     where: { clerkId },
     update: {
       firstName: clerkUser.firstName,
@@ -51,11 +58,15 @@ export default async function DashboardPage() {
   }
   const initialRecentApps = recentApps.slice(0, 5);
 
-  return (
-    <LauncherClient
-      user={dbUser}
-      initialFavourites={favouriteRows.map((f) => f.appName)}
-      initialRecentApps={initialRecentApps}
-    />
-  );
+    return (
+      <LauncherClient
+        user={dbUser}
+        initialFavourites={favouriteRows.map((f) => f.appName)}
+        initialRecentApps={initialRecentApps}
+      />
+    );
+  } catch (e) {
+    console.error("[Dashboard] DB error:", e);
+    throw e;
+  }
 }

@@ -224,12 +224,70 @@ Shortcuts are disabled while the search input is focused. A bar at the bottom li
 
 ---
 
-## 🚢 Deploy (e.g. Vercel)
+## 🚢 Deploy on Vercel
 
-1. Push to GitHub (this repo).
-2. Import project in [Vercel](https://vercel.com); connect the repo.
-3. Add the same env vars in **Settings → Environment Variables**.
-4. Deploy. Set Clerk redirect URLs to your production domain.
+### 1. Push your code to GitHub
+
+Your repo is already at `https://github.com/AJKakarot/ALL-IN-ONE`. Ensure the latest code is pushed:
+
+```bash
+git add .
+git commit -m "Your message"
+git push origin main
+```
+
+### 2. Import the project on Vercel
+
+1. Go to [vercel.com](https://vercel.com) and sign in (use **Continue with GitHub**).
+2. Click **Add New…** → **Project**.
+3. **Import** the `AJKakarot/ALL-IN-ONE` repository.
+4. Leave **Framework Preset** as **Next.js** and **Root Directory** as `.`.
+5. Click **Deploy** (you can add env vars in the next step and redeploy).
+
+### 3. Add environment variables
+
+After the first deploy (or before deploying), open the project on Vercel:
+
+1. Go to **Settings** → **Environment Variables**.
+2. Add each variable for **Production** (and **Preview** if you want):
+
+| Name | Value | Notes |
+|------|--------|--------|
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | `pk_live_...` or `pk_test_...` | From [Clerk Dashboard](https://dashboard.clerk.com) → API Keys |
+| `CLERK_SECRET_KEY` | `sk_live_...` or `sk_test_...` | Same place; keep secret |
+| `DATABASE_URL` | `postgresql://...` | From [Neon](https://console.neon.tech) → Connection string |
+| `NEXT_PUBLIC_CLERK_SIGN_IN_URL` | `/sign-in` | Optional; defaults work |
+| `NEXT_PUBLIC_CLERK_SIGN_UP_URL` | `/sign-up` | Optional |
+| `NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL` | `/dashboard` | Optional |
+| `NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL` | `/dashboard` | Optional |
+
+3. Save. Trigger a new deploy: **Deployments** → **⋯** on latest → **Redeploy**.
+
+### 4. Configure Clerk for production
+
+1. In [Clerk Dashboard](https://dashboard.clerk.com) → **Configure** → **Paths** (or **Domains**), add your Vercel URL, e.g. `https://all-in-one-xxx.vercel.app`.
+2. Under **Paths** (or **URLs**), set **Sign-in URL** and **Sign-up URL** to `/sign-in` and `/sign-up` if you use them.
+3. For production, switch to **Production** instance and use the **live** publishable and secret keys in Vercel env vars.
+
+### 5. Redeploy and test
+
+- **Deployments** → **Redeploy** (or push a new commit to `main`).
+- Open the Vercel URL, sign in, and check the dashboard, favourites, and recent apps.
+
+**Useful links**
+
+- [Vercel Docs: Next.js](https://vercel.com/docs/frameworks/nextjs)
+- [Clerk: Deploy to Vercel](https://clerk.com/docs/deployments/vercel)
+- [Neon: Connection string](https://neon.tech/docs/connect/connection-string)
+
+### Troubleshooting: "Internal error" on Vercel
+
+1. **Environment variables** — In Vercel → Project → **Settings** → **Environment Variables**, ensure **Production** (and Preview if needed) has:
+   - `DATABASE_URL` — Neon connection string (with `?sslmode=require`).
+   - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` — from Clerk Dashboard, and that the key type (test vs production) matches how you’re using the app.
+2. **Clerk domain** — In Clerk Dashboard → **Configure** → **Domains**, add your Vercel URL (e.g. `https://your-app.vercel.app`). Without this, Clerk can return generic errors.
+3. **Redeploy** — After changing env vars, trigger a new deployment (Redeploy from the latest deployment or push a commit).
+4. **Logs** — In Vercel → **Deployments** → select a deployment → **Logs** / **Functions** to see the real error (e.g. Prisma connection or Clerk API failure).
 
 ---
 
