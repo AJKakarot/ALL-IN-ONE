@@ -1,0 +1,39 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  clerkId   String   @unique
+  email     String   @unique
+  firstName String?
+  lastName  String?
+  imageUrl  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+model Favourite {
+  id        String   @id @default(cuid())
+  clerkId   String
+  appName   String
+  createdAt DateTime @default(now())
+  @@unique([clerkId, appName])
+  @@map("favourites")
+}
+
+model RecentApp {
+  id        String   @id @default(cuid())
+  clerkId   String
+  appName   String
+  openedAt  DateTime @default(now())
+  @@map("recent_apps")
+}

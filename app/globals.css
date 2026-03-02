@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Syne:wght@700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #080810;
+  --surface: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.07);
+  --text: #fff;
+  --muted: rgba(255, 255, 255, 0.35);
+  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-inset-top: env(safe-area-inset-top, 0px);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 2px; }
+
+/* Clerk: ensure buttons and logout are visible on dark theme */
+[data-clerk-component="cl-formButtonPrimary"],
+.cl-formButtonPrimary {
+  background-color: #a78bfa !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+[data-clerk-component="cl-formButtonPrimary"]:hover,
+.cl-formButtonPrimary:hover {
+  background-color: #8b5cf6 !important;
+}
+
+[data-clerk-component="cl-formButtonDanger"],
+.cl-formButtonDanger,
+.cl-userButtonPopoverActionButton__signOut {
+  background-color: #f87171 !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+[data-clerk-component="cl-formButtonDanger"]:hover,
+.cl-formButtonDanger:hover,
+.cl-userButtonPopoverActionButton__signOut:hover {
+  background-color: #ef4444 !important;
+  color: #fff !important;
+}
+
+/* Sign-in/Sign-up: links and secondary text visible */
+.cl-footerActionLink,
+.cl-formFieldInputShowPasswordButton {
+  color: #a78bfa !important;
+}
+/* UserButton popover: ensure Sign out and menu items are visible */
+.cl-userButtonPopoverCard {
+  background: #0f0f1a !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+.cl-userButtonPopoverActionButton {
+  color: #fff !important;
+}
+.cl-userButtonPopoverActionButton:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+/* Sign out / danger action in UserButton menu */
+.cl-userButtonPopoverActionButton__signOut,
+[data-localization-key="userButton.actionSignOut"] {
+  color: #f87171 !important;
+  font-weight: 600 !important;
+}
+.cl-userButtonPopoverActionButton__signOut:hover,
+[data-localization-key="userButton.actionSignOut"]:hover {
+  background: rgba(248, 113, 113, 0.2) !important;
+  color: #fca5a5 !important;
+}
