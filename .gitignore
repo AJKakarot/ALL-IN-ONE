@@ -25,6 +25,7 @@ npm-debug.log*
 
 # Prisma
 prisma/migrations
+generated
 
 # Vercel
 .vercel
