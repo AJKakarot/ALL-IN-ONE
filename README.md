@@ -43,20 +43,20 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    Start([Visit /]) --> Signed{Signed in?}
-    Signed -->|No| Landing[Landing: Get Started / Sign In]
+    Start([Visit home]) --> Signed{Signed in?}
+    Signed -->|No| Landing[Landing page]
     Landing --> SignUp[Sign Up or Sign In]
     SignUp --> Clerk[Clerk handles auth]
-    Clerk --> Redirect[/dashboard]
+    Clerk --> Redirect[Dashboard]
     Signed -->|Yes| Redirect
     Redirect --> Sync[Sync user to DB]
-    Sync --> Load[Load Favourites + Recent from DB]
+    Sync --> Load[Load Favourites and Recent from DB]
     Load --> UI[Show Launcher]
     UI --> Click[Click app or shortcut]
     Click --> Record[Record recent in DB]
     Record --> Open[Open app in new tab]
     Open --> UI
-    UI --> Star[Hover → click ★]
+    UI --> Star[Star favourite]
     Star --> Toggle[Toggle favourite in DB]
     Toggle --> UI
 ```
@@ -77,7 +77,7 @@ sequenceDiagram
     D->>L: Render with props (no flicker)
     L->>U: Show launcher
 
-    U->>L: Click ★ on app
+    U->>L: Click star on app
     L->>API: POST /api/favourites { appName }
     API->>DB: Upsert or delete Favourite
     API-->>L: { favourited: true/false }
@@ -94,14 +94,14 @@ sequenceDiagram
 ```mermaid
 flowchart TB
     subgraph Routes
-        R1[/ - Landing]
-        R2[/sign-in]
-        R3[/sign-up]
-        R4[/dashboard]
+        R1[Landing]
+        R2[sign-in]
+        R3[sign-up]
+        R4[dashboard]
     end
     subgraph API
-        A1[/api/favourites GET, POST]
-        A2[/api/recent GET, POST]
+        A1[favourites API]
+        A2[recent API]
     end
     subgraph DB["Neon PostgreSQL"]
         T1[(users)]
